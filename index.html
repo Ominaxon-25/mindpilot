@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindPilot - Understand Yourself. Make Better Decisions.</title>
+  
+  <!-- Modern Font: Outfit (feels high-end, rounded and clean) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+  <!-- Glowing Background Elements -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div id="app" class="glass-container">
+    
+    <!-- HEADER -->
+    <header>
+      <div class="logo">✨ MindPilot</div>
+      <div class="controls">
+        <button id="lang-toggle" class="glass-btn small-btn">RU</button>
+        <button id="theme-toggle" class="glass-btn small-btn">☀️</button>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main id="main-content">
+      
+      <!-- 1. LANDING PAGE -->
+      <section id="landing-page" class="view active">
+        <h1 data-i18n="landingTitle">Understand Yourself. Make Better Decisions.</h1>
+        <p data-i18n="landingSubtitle" class="subtitle">A smart assistant combining deep personality insights with logical decision making frameworks.</p>
+        
+        <div class="action-grid">
+          <button id="btn-start-test" class="glass-btn primary animate-hover">
+            <span class="icon">🧭</span>
+            <span data-i18n="startTestBtn">Start Personality Test</span>
+          </button>
+          
+          <button id="btn-start-decision" class="glass-btn secondary animate-hover">
+            <span class="icon">⚖️</span>
+            <span data-i18n="makeDecisionBtn">Make a Decision</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. PERSONALITY TEST PAGE -->
+      <section id="test-page" class="view hidden">
+        <div class="test-header">
+          <button class="back-btn glass-btn small-btn" data-target="landing-page">← <span data-i18n="back">Back</span></button>
+          <div class="progress-container">
+            <div id="test-progress-bar" class="progress-bar"></div>
+          </div>
+          <span id="question-counter">1 / 10</span>
+        </div>
+        
+        <div class="question-container">
+          <h2 id="question-text">Question goes here?</h2>
+          <div id="options-container" class="options-grid">
+            <!-- Options dynamically inserted here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PERSONALITY RESULT PAGE -->
+      <section id="result-page" class="view hidden">
+        <div class="result-card glass-panel floating">
+          <h2 data-i18n="yourResult">Your Personality:</h2>
+          <h1 id="result-title" class="gradient-text">The Leader</h1>
+          
+          <div class="result-details">
+            <div class="detail-section">
+              <h3 data-i18n="strengths">Strengths 💪</h3>
+              <p id="result-strengths">Confident, decisive, risk-taker</p>
+            </div>
+            
+            <div class="detail-section">
+              <h3 data-i18n="careers">Career Matches 🎯</h3>
+              <p id="result-careers">Business, Management, Entrepreneurship</p>
+            </div>
+          </div>
+          
+          <button class="glass-btn primary mt-2" class="home-btn" data-target="landing-page" data-i18n="goHome">Back to Home</button>
+        </div>
+      </section>
+
+      <!-- 4. DECISION HELPER: MENU -->
+      <section id="decision-menu" class="view hidden">
+        <button class="back-btn glass-btn small-btn mb-2" data-target="landing-page">← <span data-i18n="back">Back</span></button>
+        
+        <h2 data-i18n="decisionMenuTitle" class="mb-1">What's your situation?</h2>
+        <p data-i18n="decisionMenuSubtitle" class="subtitle mb-2">Let me guide your thinking process.</p>
+        
+        <div class="action-grid">
+          <button id="btn-mode-1" class="glass-btn mode-btn animate-hover">
+            <div class="mode-content">
+              <h3 data-i18n="mode1Title">I have options</h3>
+              <p data-i18n="mode1Desc">I'm choosing between a few specific things.</p>
+            </div>
+          </button>
+          
+          <button id="btn-mode-2" class="glass-btn mode-btn animate-hover">
+            <div class="mode-content">
+              <h3 data-i18n="mode2Title">I have no idea</h3>
+              <p data-i18n="mode2Desc">I just have a general situation or problem.</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. DECISION HELPER: MODE 1 (Evaluate Options) -->
+      <section id="decision-mode-1" class="view hidden">
+        <button class="back-btn glass-btn small-btn mb-2" data-target="decision-menu">← <span data-i18n="back">Back</span></button>
+        
+        <h2 data-i18n="analyzeOptionsTitle" class="mb-1">Analyze Options</h2>
+        <p data-i18n="analyzeOptionsSubtitle" class="subtitle mb-2">Enter 2 to 4 choices you are considering.</p>
+        
+        <div id="options-inputs" class="inputs-container">
+          <input type="text" class="glass-input option-input" placeholder="Option 1">
+          <input type="text" class="glass-input option-input" placeholder="Option 2">
+        </div>
+        
+        <div class="flex-actions mt-1">
+          <button id="add-option-btn" class="glass-btn small-btn">+ <span data-i18n="addOption">Add Option</span></button>
+          <button id="analyze-btn" class="glass-btn primary" data-i18n="analyzeBtn">Analyze</button>
+        </div>
+        
+        <!-- Results Container -->
+        <div id="analysis-result" class="result-container mt-2 hidden glass-panel">
+          <h3 data-i18n="bestOptionTitle" class="gradient-text">Best Option:</h3>
+          <p id="best-option-name" class="strong-text"></p>
+          <p id="best-option-reason" class="reason-text mt-1"></p>
+        </div>
+      </section>
+
+      <!-- 6. DECISION HELPER: MODE 2 (Situation Suggestion) -->
+      <section id="decision-mode-2" class="view hidden">
+        <button class="back-btn glass-btn small-btn mb-2" data-target="decision-menu">← <span data-i18n="back">Back</span></button>
+        
+        <h2 data-i18n="describeSituationTitle" class="mb-1">Describe your situation</h2>
+        <p data-i18n="describeSituationSubtitle" class="subtitle mb-2">I'll use your personality profile to suggest paths.</p>
+        
+        <textarea id="situation-input" class="glass-input textarea" placeholder="..." data-i18n-placeholder="situationPlaceholder"></textarea>
+        
+        <button id="suggest-btn" class="glass-btn primary mt-1 w-full" data-i18n="getSuggestionsBtn">Get Suggestions</button>
+        
+        <!-- Results Container -->
+        <div id="suggestion-result" class="result-container mt-2 hidden glass-panel">
+          <p id="personality-context" class="context-text mb-1"></p>
+          <ul id="suggestion-paths" class="paths-list"></ul>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="quote-container glass-panel-dark">
+        <p id="daily-quote">"The mind is everything. What you think you become."</p>
+      </div>
+    </footer>
+    
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
